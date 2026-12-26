@@ -43,7 +43,8 @@ h1{font-size:clamp(30px,7.4vw,54px);line-height:1.25;margin:16px 0 12px;font-wei
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);font-size:clamp(15px,4vw,18px);max-width:56ch;margin:0 0 24px}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
 .stat b{display:block;font-size:clamp(19px,5vw,26px);font-weight:800;letter-spacing:-.5px}
 .stat span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
@@ -71,10 +72,16 @@ h2{font-size:clamp(22px,5.4vw,34px);margin:0 0 8px;font-weight:800;letter-spacin
 .num{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .num b{display:block;font-size:clamp(19px,4.6vw,25px);font-weight:800;letter-spacing:-.5px}
 .num span{font-size:11.5px;color:var(--mut)}
+.eq{background:linear-gradient(120deg,rgba(34,197,94,.10),rgba(59,130,246,.10));border:1px solid rgba(52,211,153,.35);border-radius:16px;padding:16px;margin:0 0 18px}
+.eq .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;font-weight:700;line-height:1.5}
+.eq .big{font-size:clamp(18px,4.6vw,22px);font-weight:800;letter-spacing:-.3px}
+.eq .op{color:#7FB2FF;font-weight:800}
+.eq .pays{margin:10px 0 0;font-size:13.5px;color:#CFE0D6;font-weight:600}
+.eq .pays b{color:#34D399}
 .callout{border-inline-start:3px solid #8B5CF6;background:rgba(139,92,246,.09);border-radius:12px;padding:14px 16px;font-size:14px;color:#D7DEF0;margin-top:16px}
 .work{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:720px){.work{grid-template-columns:repeat(3,1fr)}}
-.shot{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#1b2440,#0d1526 55%,#1a1330);display:grid;align-items:end}
+.shot{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#1b2440,#0d1526 55%,#1a1330);display:grid;align-items:end}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .cap{position:relative;padding:12px;font-size:12.5px;font-weight:700;background:linear-gradient(0deg,rgba(3,6,14,.92),rgba(3,6,14,0))}
 .shot .cap small{display:block;font-weight:500;color:#A9B7D0;font-size:11px}
@@ -130,6 +137,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
     <div class="stats">
       <div class="stat"><b>150</b><span>محادثة واتساب في شهر</span></div>
       <div class="stat"><b>6.78 ج</b><span>تكلفة المحادثة</span></div>
+      <div class="stat"><b>42</b><span>عميل اشتروا الخدمة</span></div>
       <div class="stat"><b>14,396</b><span>وصول في 30 يوم</span></div>
     </div>
   </div>
@@ -179,13 +187,23 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
 <section id="case">
   <div class="wrap">
     <div class="kicker">دراسة حالة</div>
-    <h2>SIGMA CAR CARE: من إعلان لمحادثات</h2>
-    <p class="lead">سيجما كار كير بيزي بتاعي أنا، مش عميل. الفلوس اللي اتصرفت عليه من جيبي، والشغل اللي هتشوفه على صفحتك هو نفس الشغل اللي عملته على صفحتي.</p>
+    <h2>SIGMA CAR CARE: من إعلان لمحادثات، ومن محادثات لبيع</h2>
+    <p class="lead">دراسة حالة من شغلنا: حملة واحدة على صفحة سيجما كار كير، والأرقام كلها من حساب الإعلان نفسه.</p>
+    <div class="eq">
+      <div class="line">
+        <span class="big">1,016.92 جنيه</span> <span>مصروف الإعلان</span>
+        <span class="op">=</span>
+        <span class="big">150 محادثة واتساب</span>
+        <span class="op">=</span>
+        <span class="big">6.78 جنيه</span> <span>للمحادثة الواحدة</span>
+      </div>
+      <p class="pays">فلوس الإعلان دي بتتدفع <b>من حسابك إنت لميتا</b>، مش جوانا. إحنا بندير الحملة ونحسّنها وإنت شايف كل جنيه في حسابك.</p>
+    </div>
     <div class="nums">
-      <div class="num"><b>1,016.92 ج</b><span>مصروف الإعلان (الشهر الحالي)</span></div>
+      <div class="num"><b>1,016.92 ج</b><span>إجمالي مصروف الإعلان</span></div>
       <div class="num"><b>150</b><span>محادثة واتساب</span></div>
       <div class="num"><b>6.78 ج</b><span>تكلفة المحادثة</span></div>
-      <div class="num"><b>0.53%</b><span>نسبة الضغط CTR</span></div>
+      <div class="num"><b>42</b><span>عميل اشتروا الخدمة</span></div>
     </div>
     <div class="grid g2">
       <div class="card">
@@ -195,6 +213,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
           <li>وصول 14,396 وظهور 27,202 وتكرار 1.8</li>
           <li>فيسبوك شايل تقريبًا كل الوصول، وانستجرام حوالي نصّه</li>
           <li>الفئة العمرية 35–44 هي الأفضل أداءً</li>
+          <li>نسبة الضغط CTR 0.53%</li>
         </ul>
       </div>
       <div class="card">
@@ -202,7 +221,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
         <p>الإعلان بيجيب محادثة بتكلفة أقل من كوباية قهوة، والوصول كله من المنطقة المستهدفة. يعني الفلوس بتتحول لرسايل على واتساب، مش لمجرد ظهور.</p>
       </div>
     </div>
-    <div class="callout"><b>بصراحة:</b> دي محادثات على واتساب، مش حجوزات مؤكدة. الدفع مش متتبع في الأرقام دي. الرقم اللي بنقيسه هو تكلفة المحادثة، وبعدها الشغل على المحادثة نفسها هو اللي بيحوّلها لحجز.</div>
+    <div class="callout"><b>بصراحة:</b> الأرقام اللي فوق من حساب الإعلان: 150 محادثة على واتساب، مش 150 حجز. ميتا بتحسب المحادثة، مش البيع. رقم الـ42 عميل اللي اشتروا جاي من متابعتنا للعملاء اللي حوّلوا بعد المحادثة، ومش رقم بيطلع من لوحة ميتا. واللي بنقيسه جوه الإعلان هو تكلفة المحادثة، وبعدها الشغل على المحادثة هو اللي بيحوّلها لبيع.</div>
   </div>
 </section>
 
@@ -218,9 +237,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
     </div>
     <h3 class="sub-h">تصميمات وبوستات</h3>
     <div class="work">
-      <div class="shot"><img src="assets/design-1.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="cap">تصميم<small>مكان الصورة</small></div></div>
-      <div class="shot"><img src="assets/design-2.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="cap">بوست<small>مكان الصورة</small></div></div>
-      <div class="shot"><img src="assets/design-3.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="cap">إعلان<small>مكان الصورة</small></div></div>
+      <div class="shot"><img src="design-1.jpg" alt="بوست إعلاني" loading="lazy" width="900" height="900"><div class="cap">بوست إعلاني<small>تصميم كامل بالمقاسات</small></div></div>
+      <div class="shot"><img src="design-2.jpg" alt="إعلان مدفوع بصورة" loading="lazy" width="900" height="900"><div class="cap">إعلان مدفوع<small>هوك في أول سطر</small></div></div>
+      <div class="shot"><img src="design-3.jpg" alt="تصميم موسمي" loading="lazy" width="900" height="900"><div class="cap">تصميم موسمي<small>مناسبة وعروض</small></div></div>
     </div>
   </div>
 </section>
