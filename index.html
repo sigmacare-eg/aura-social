@@ -79,12 +79,28 @@ h2{font-size:clamp(22px,5.4vw,34px);margin:0 0 8px;font-weight:800;letter-spacin
 .eq .pays{margin:10px 0 0;font-size:13.5px;color:#CFE0D6;font-weight:600}
 .eq .pays b{color:#34D399}
 .callout{border-inline-start:3px solid #8B5CF6;background:rgba(139,92,246,.09);border-radius:12px;padding:14px 16px;font-size:14px;color:#D7DEF0;margin-top:16px}
-.work{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:720px){.work{grid-template-columns:repeat(3,1fr)}}
-.shot{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#1b2440,#0d1526 55%,#1a1330);display:grid;align-items:end}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot .cap{position:relative;padding:12px;font-size:12.5px;font-weight:700;background:linear-gradient(0deg,rgba(3,6,14,.92),rgba(3,6,14,0))}
+.work{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.work{grid-template-columns:repeat(3,1fr);gap:10px}}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0B1220}
+.shot .pic{overflow:hidden;background:#0B1220}
+.shot img{display:block;width:100%;height:auto}
+@media(min-width:720px){.shot .pic{aspect-ratio:16/10}.shot .pic img{width:100%;height:100%;object-fit:contain}}
+.shot .cap{padding:10px 12px;font-size:12.5px;font-weight:700;border-top:1px solid var(--line);background:rgba(255,255,255,.03)}
 .shot .cap small{display:block;font-weight:500;color:#A9B7D0;font-size:11px}
+.creative{display:grid;gap:14px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 18px}
+@media(min-width:720px){.creative{grid-template-columns:230px 1fr;gap:20px}}
+.creative img{width:100%;height:auto;border-radius:12px;display:block}
+.creative h3{margin:0 0 6px;font-size:16.5px}
+.creative p{margin:0;color:var(--mut);font-size:14.5px}
+.creative b{color:#34D399}
+.vid{display:grid;gap:16px;align-items:start;margin-top:6px}
+@media(min-width:720px){.vid{grid-template-columns:300px 1fr;gap:24px}}
+.vid video{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#000}
+.vid h3{margin:0 0 6px;font-size:17px}
+.vid p{margin:0 0 10px;color:var(--mut);font-size:14.5px}
+.vid ul{list-style:none;padding:0;margin:0;font-size:14.5px;color:var(--mut)}
+.vid li{padding:7px 0;border-top:1px dashed rgba(255,255,255,.08);display:flex;gap:8px}
+.vid li:before{content:"✓";color:#34D399;font-weight:800;flex:none}
 .play{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.5);font-size:26px}
 .steps{counter-reset:s;display:grid;gap:10px}
 .step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -202,6 +218,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
       </div>
       <p class="pays">فلوس الإعلان دي بتتدفع <b>من حسابك إنت لميتا</b>، مش جوانا. إحنا بندير الحملة ونحسّنها وإنت شايف كل جنيه في حسابك.</p>
     </div>
+    <div class="creative">
+      <img src="ad-queue.jpg" alt="الإعلان اللي جاب النتيجة" loading="lazy" width="900" height="823">
+      <div>
+        <h3>الإعلان اللي وراء الأرقام</h3>
+        <p>صورة حقيقية من طابور مغسلة في أكتوبر، وسؤالين قصار. البوست أخد <b>40,528 مشاهدة</b>، وهو الإعلان اللي جاب المحادثات اللي فوق.</p>
+      </div>
+    </div>
     <div class="grid g2">
       <div class="card">
         <h3>آخر 30 يوم</h3>
@@ -233,10 +256,34 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
       <div class="embed" data-fb="https://www.facebook.com/reel/1596889578799574/" data-label="ريل ٣"></div>
     </div>
     <h3 class="sub-h">تصميمات وبوستات</h3>
+    <p class="lead" style="margin-bottom:14px">التصميمات دي اتعملت بالذكاء الاصطناعي، من غير جلسة تصوير ولا مصوّر.</p>
     <div class="work">
-      <div class="shot"><img src="design-1.jpg" alt="بوست إعلاني" loading="lazy" width="900" height="900"><div class="cap">بوست إعلاني<small>تصميم كامل بالمقاسات</small></div></div>
-      <div class="shot"><img src="design-2.jpg" alt="إعلان مدفوع بصورة" loading="lazy" width="900" height="900"><div class="cap">إعلان مدفوع<small>هوك في أول سطر</small></div></div>
-      <div class="shot"><img src="design-3.jpg" alt="تصميم موسمي" loading="lazy" width="900" height="900"><div class="cap">تصميم موسمي<small>مناسبة وعروض</small></div></div>
+      <div class="shot"><div class="pic"><img src="design-1.jpg" alt="تصميم إعلان" loading="lazy" width="1200" height="813"></div><div class="cap">تصميم إعلان<small>صورة وشكل وكلام من الصفر</small></div></div>
+      <div class="shot"><div class="pic"><img src="design-2.jpg" alt="بوست تفصيلي" loading="lazy" width="1400" height="656"></div><div class="cap">بوست تفصيلي<small>شرح الخدمة في صورة واحدة</small></div></div>
+      <div class="shot"><div class="pic"><img src="design-3.jpg" alt="تصميم عرض" loading="lazy" width="1200" height="676"></div><div class="cap">تصميم عرض<small>مقاس الفيد والستوري</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="kicker">فيديو AI</div>
+    <h2>بنعمل فيديو بالذكاء الاصطناعي كمان</h2>
+    <p class="lead">إعلان فيديو كامل من غير كاميرا ولا جلسة تصوير: سكريبت، مشاهد، وصوت. الفيديو اللي تحت اتعمل بالكامل بالـAI — دوس وشغّله.</p>
+    <div class="vid">
+      <video controls preload="none" playsinline poster="ai-video-poster.jpg" width="720" height="1280">
+        <source src="ai-video.mp4" type="video/mp4">
+        المتصفح بتاعك مش بيدعم الفيديو.
+      </video>
+      <div>
+        <h3>إعلان سيجما كار كير — 30 ثانية</h3>
+        <p>فيديو عمودي 9:16 جاهز للريلز والستوري، بكلام على الشاشة ولوغو في الآخر.</p>
+        <ul>
+          <li>مشاهد وشخصيات متولّدة بالـAI</li>
+          <li>مقاس 1080×1920 · 30 ثانية</li>
+          <li>يتعمل بنفس ألوان وشكل صفحتك</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
