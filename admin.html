@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم Aura Social</title>
+<style>
+:root{--bg:#070B14;--card:#101a2e;--line:rgba(255,255,255,.1);--txt:#E9EEF8;--mut:#94A3BE;--brand:#3B82F6;--brand2:#8B5CF6;--ok:#22C55E;--warn:#F59E0B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+a{color:#9CC5FF}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:0}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+input,textarea,select,button{font-family:inherit;font-size:14px}
+input[type=text],input[type=password],textarea,select{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 11px}
+textarea{min-height:64px;resize:vertical}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#16223a;color:var(--txt);padding:9px 14px;font-weight:700}
+button.primary{background:linear-gradient(100deg,#8B5CF6,#3B82F6);border:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:200px}
+.gate{max-width:420px;margin:12vh auto}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.grp{margin-bottom:10px}
+.grp>summary{cursor:pointer;font-weight:700;padding:10px 12px;background:#0e1728;border:1px solid var(--line);border-radius:10px}
+.grp[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.grpbody{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:12px}
+.layout{display:grid;gap:14px}
+@media(min-width:980px){.layout{grid-template-columns:1fr 420px;align-items:start}.preview{position:sticky;top:14px}}
+.preview iframe{width:100%;height:620px;border:1px solid var(--line);border-radius:12px;background:#000}
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:14px}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:#16223a;border:1px solid var(--line);color:var(--mut)}
+.ok{color:#34D399}.err{color:#F87171}.warn{color:#FBBF24}
+.note{font-size:13px;color:#CFD8EA;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.35);border-radius:12px;padding:12px}
+.small{font-size:12.5px}
+.sw{width:46px;height:34px;padding:0;border-radius:8px;border:1px solid var(--line);background:#0b1220}
+img.thumb{max-width:120px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- GATE -->
+  <div id="gate" class="gate card" hidden>
+    <h1>لوحة تحكم Aura Social</h1>
+    <p class="mut" id="gateMsg">دي الصفحة اللي بتتحكم في كل كلمة ولون في صفحتك.</p>
+    <div id="setPass">
+      <div class="fld"><label>باسورد جديد (6 حروف على الأقل)</label><input type="password" id="p1"></div>
+      <div class="fld"><label>اكتبه تاني</label><input type="password" id="p2"></div>
+      <button class="primary" id="savePass">حفظ الباسورد</button>
+    </div>
+    <div id="enterPass" hidden>
+      <div class="fld"><label>الباسورد</label><input type="password" id="p3"></div>
+      <button class="primary" id="unlock">دخول</button>
+      <p class="small mut" style="margin-top:10px">نسيته؟ <a href="#" id="forgot">امسح الباسورد وابدأ من جديد</a> (الباسورد محفوظ على المتصفح ده بس).</p>
+    </div>
+    <p class="small err" id="gateErr"></p>
+  </div>
+
+  <!-- APP -->
+  <div id="app" hidden>
+    <div class="bar">
+      <div class="row">
+        <div class="grow">
+          <h1>لوحة تحكم Aura Social</h1>
+          <div class="mut small">أي تعديل بتشوفه في المعاينة على اليمين. لما تخلص، دوس «انشر» عشان يتغير على الصفحة الحقيقية.</div>
+        </div>
+        <button class="primary" id="publish">انشر التعديلات</button>
+        <button id="reload">رجّع آخر نسخة منشورة</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="badge" id="status">جاهز</span>
+        <a class="badge" href="index.html" target="_blank">افتح الصفحة</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="card">
+          <h2>التوكن بتاع جيت هاب</h2>
+          <p class="small mut">عشان «انشر» يشتغل، الصفحة بتحتاج مفتاحك انت. اعمل توكن من جيت هاب وصلاحية <b>Contents: Read and write</b> على ريبو <code id="repoName">sigmacare-eg/aura-social</code>، والصقه هنا مرة واحدة. بيتحفظ في المتصفح ده بس.</p>
+          <div class="fld"><label>التوكن</label><input type="password" id="token" placeholder="github_pat_... أو ghp_..."></div>
+          <div class="row"><button id="saveToken">حفظ التوكن</button><button id="clearToken">امسح التوكن من المتصفح</button></div>
+          <p class="small warn" style="margin:8px 0 0">التوكن ده مفتاحك انت. متبعتهوش لحد ومتحطوش في أي رسالة أو صورة. أي حد معاه التوكن يقدر يعدّل الريبو.</p>
+        </div>
+
+        <div class="card">
+          <h2>الألوان</h2>
+          <div id="colors" class="row" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <h2>الأرقام والواتساب</h2>
+          <div id="contact" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <h2>الصور والفيديو</h2>
+          <p class="small mut">تكدر تغيّر الصورة بمسار جديد، أو ترفع صورة من جهازك وتتحفظ في الريبو على طول.</p>
+          <div id="images" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <h2>كل الكلام</h2>
+          <p class="small mut">كل خانة فيها النص اللي ظاهر في الصفحة. عدّل واتفرج على المعاينة.</p>
+          <div id="texts" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <h2>الحقيقة عن القفل</h2>
+          <div class="note">
+            <p style="margin:0 0 8px"><b>اللي بيتقفل:</b> محدش غيرك يقدر يعدّل الصفحة أو الريبو، لأن التعديل محتاج التوكن اللي معاك انت بس. والباسورد هنا بيمنع أي حد يفتح اللوحة على المتصفح ده.</p>
+            <p style="margin:0 0 8px"><b>اللي مينفعش يتقفل:</b> الصفحة عامة، وأي حد يفتحها يقدر يقرا الكلام وياخد الصور. مفيش صفحة ويب على النت ممكن تمنع النسخ — ده مش قصور في شغلك، ده طبع الويب.</p>
+            <p style="margin:0"><b>لو حد عرف اللينك:</b> مش هيقدر يغيّر حاجة، بس هيقدر يشوفها. ولو عايز تخبيها عن جوجل، قول ونعملها.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview card">
+        <div class="row" style="margin-bottom:8px"><b>معاينة حية</b><span class="badge" id="pvState">بتحدّث…</span></div>
+        <iframe id="pv" src="index.html?preview=1"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var REPO='sigmacare-eg/aura-social', BRANCH='main', FILE='config.json';
+var cfg=null, token=localStorage.getItem('aura_token')||'';
+var GROUPS={nav:'الشريط العلوي',hero:'أول الصفحة',services:'الخدمات',packages:'الباقات',case:'دراسة الحالة',work:'الشغل',ai:'فيديو الذكاء الاصطناعي',start:'أول أسبوعين',faq:'الأسئلة',final:'آخر دعوة',footer:'الفوتر',sticky:'الزرار الثابت'};
+var $=function(id){return document.getElementById(id)};
+function setStatus(t,cls){var s=$('status');s.textContent=t;s.className='badge '+(cls||'')}
+function show(id){$(id).hidden=false}
+
+/* ---------- password ---------- */
+async function sha(txt){
+  var b=new TextEncoder().encode(txt);
+  var h=await crypto.subtle.digest('SHA-256',b);
+  return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+}
+function startGate(){
+  var hash=localStorage.getItem('aura_hash');
+  show('gate');
+  if(hash){$('setPass').hidden=true;$('enterPass').hidden=false;$('p3').focus();}
+  else{$('enterPass').hidden=true;$('setPass').hidden=false;$('p1').focus();}
+}
+$('savePass').onclick=async function(){
+  var a=$('p1').value,b=$('p2').value;
+  if(a.length<6){$('gateErr').textContent='الباسورد لازم 6 حروف على الأقل';return;}
+  if(a!==b){$('gateErr').textContent='مش متطابقين';return;}
+  localStorage.setItem('aura_hash',await sha(a));
+  openApp();
+};
+$('unlock').onclick=async function(){
+  var h=localStorage.getItem('aura_hash');
+  if(await sha($('p3').value)===h){openApp();}
+  else{$('gateErr').textContent='الباسورد غلط';}
+};
+$('forgot').onclick=function(e){
+  e.preventDefault();
+  if(confirm('هتمسح الباسورد من المتصفح ده وتعمل واحد جديد. متأكد؟')){
+    localStorage.removeItem('aura_hash');startGate();
+  }
+};
+
+/* ---------- app ---------- */
+function openApp(){
+  $('gate').hidden=true;show('app');
+  $('repoName').textContent=REPO;
+  if(token)$('token').value='******';
+  loadConfig();
+}
+async function loadConfig(){
+  setStatus('بيحمّل الإعدادات…');
+  try{
+    var r=await fetch('config.json?t='+Date.now(),{cache:'no-store'});
+    cfg=await r.json();
+    render();preview();setStatus('جاهز');
+  }catch(e){setStatus('مش قادر يقرا config.json','err')}
+}
+function preview(){
+  var f=$('pv');
+  try{f.contentWindow.postMessage({type:'aura-preview',config:cfg},'*');$('pvState').textContent='محدّثة';}catch(e){}
+}
+function field(label,value,onInput,big){
+  var d=document.createElement('div');d.className='fld';
+  var l=document.createElement('label');l.textContent=label;d.appendChild(l);
+  var el=document.createElement(big?'textarea':'input');
+  if(!big)el.type='text';
+  el.value=value==null?'':value;
+  el.oninput=function(){onInput(el.value)};
+  d.appendChild(el);return d;
+}
+function render(){
+  /* colors */
+  var c=$('colors');c.innerHTML='';
+  var names={bg:'خلفية',bg2:'خلفية 2',card:'الكروت',txt:'الكلام',mut:'الكلام الباهت',brand:'اللون الأساسي',brand2:'اللون الثاني',ok:'لون الصح'};
+  Object.keys(cfg.colors||{}).forEach(function(k){
+    var d=document.createElement('div');d.className='fld';d.style.margin='0';
+    var l=document.createElement('label');l.textContent=names[k]||k;
+    var i=document.createElement('input');i.type='color';i.className='sw';i.value=cfg.colors[k];
+    i.oninput=function(){cfg.colors[k]=i.value;preview()};
+    d.appendChild(l);d.appendChild(i);c.appendChild(d);
+  });
+  /* contact */
+  var ct=$('contact');ct.innerHTML='';
+  ct.appendChild(field('رقم التليفون (زي ما يظهر)',cfg.contact.phone,function(v){cfg.contact.phone=v;preview()}));
+  ct.appendChild(field('رقم الواتساب بصيغة دولية بدون + (مثال 201096507928)',cfg.contact.wa,function(v){cfg.contact.wa=v;preview()}));
+  ct.appendChild(field('رسالة الواتساب الجاهزة',cfg.contact.msg,function(v){cfg.contact.msg=v;preview()},true));
+  /* images */
+  var im=$('images');im.innerHTML='';
+  Object.keys(cfg.images||{}).forEach(function(k){
+    var d=field('صورة: '+k,cfg.images[k],function(v){cfg.images[k]=v;preview()});
+    var up=document.createElement('input');up.type='file';up.accept='image/*,video/mp4';
+    up.style.marginTop='6px';
+    up.onchange=function(){ if(up.files&&up.files[0]) uploadImage(k,up.files[0]); };
+    d.appendChild(up);
+    var t=document.createElement('img');t.className='thumb';t.src=cfg.images[k];
+    d.appendChild(t);
+    im.appendChild(d);
+  });
+  /* texts */
+  var box=$('texts');box.innerHTML='';
+  var groups={};
+  Object.keys(cfg.text||{}).forEach(function(k){var g=k.split('.')[0];(groups[g]=groups[g]||[]).push(k)});
+  Object.keys(groups).forEach(function(g){
+    var det=document.createElement('details');det.className='grp';
+    var sum=document.createElement('summary');sum.textContent=(GROUPS[g]||g)+' ('+groups[g].length+')';
+    det.appendChild(sum);
+    var body=document.createElement('div');body.className='grpbody';
+    groups[g].forEach(function(k){
+      var v=cfg.text[k];
+      body.appendChild(field(k,v.length>60?'نص طويل ('+v.length+' حرف)':'',v,function(nv){cfg.text[k]=nv;preview()},v.length>60));
+    });
+    det.appendChild(body);box.appendChild(det);
+  });
+}
+
+/* ---------- github ---------- */
+function b64(str){return btoa(unescape(encodeURIComponent(str)))}
+async function gh(path,opts){
+  opts=opts||{};
+  opts.headers=Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+token},opts.headers||{});
+  var r=await fetch('https://api.github.com'+path,opts);
+  var j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));
+  return j;
+}
+$('saveToken').onclick=function(){
+  var v=$('token').value.trim();
+  if(!v||v==='******'){setStatus('اكتب التوكن الأول','warn');return;}
+  token=v;localStorage.setItem('aura_token',v);$('token').value='******';setStatus('التوكن اتحفظ');
+};
+$('clearToken').onclick=function(){token='';localStorage.removeItem('aura_token');$('token').value='';setStatus('التوكن اتمسح من المتصفح','warn')};
+$('reload').onclick=function(){if(confirm('هترجع لآخر نسخة منشورة وتلغي التعديلات اللي مش منشورة؟'))loadConfig()};
+$('publish').onclick=async function(){
+  if(!token){setStatus('محتاج تحط التوكن الأول','err');return;}
+  var btn=$('publish');btn.disabled=true;setStatus('بينشر…');
+  try{
+    var cur=null;
+    try{cur=await gh('/repos/'+REPO+'/contents/'+FILE+'?ref='+BRANCH)}catch(e){}
+    var body={message:'تحديث الصفحة من لوحة التحكم',branch:BRANCH,content:b64(JSON.stringify(cfg,null,1))};
+    if(cur&&cur.sha)body.sha=cur.sha;
+    await gh('/repos/'+REPO+'/contents/'+FILE,{method:'PUT',body:JSON.stringify(body)});
+    setStatus('اتنشر ✔ الاستضافة بتحدّث خلال دقيقة');
+    setTimeout(function(){ $('pv').src='index.html?preview=1&t='+Date.now(); },1500);
+  }catch(e){
+    setStatus('النشر فشل: '+e.message,'err');
+  }
+  btn.disabled=false;
+};
+async function uploadImage(key,file){
+  if(!token){setStatus('محتاج تحط التوكن الأول عشان ترفع صورة','err');return;}
+  setStatus('بيرفع الصورة…');
+  try{
+    var name=file.name.replace(/[^\w.\-]+/g,'_');
+    var data=await new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=rej;fr.readAsDataURL(file)});
+    var b64d=data.split(',')[1];
+    var cur=null;
+    try{cur=await gh('/repos/'+REPO+'/contents/'+name+'?ref='+BRANCH)}catch(e){}
+    var body={message:'رفع صورة: '+name,branch:BRANCH,content:b64d};
+    if(cur&&cur.sha)body.sha=cur.sha;
+    await gh('/repos/'+REPO+'/contents/'+name,{method:'PUT',body:JSON.stringify(body)});
+    cfg.images[key]=name+'?v='+Date.now();
+    setStatus('الصورة اترفعت ✔ دوس انشر عشان تظهر');
+    render();preview();
+  }catch(e){setStatus('الرفع فشل: '+e.message,'err')}
+}
+
+/* boot */
+startGate();
+</script>
+</body>
+</html>
